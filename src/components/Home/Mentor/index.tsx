@@ -1,70 +1,70 @@
-"use client"
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import React from "react";
+"use client";
+
 import Image from "next/image";
-import { MentorData } from "@/app/api/data";
-import { getImagePrefix } from "@/utils/util";
 
-const Mentor = () => {
+export default function UpskillSection() {
+  return (
+    <section className="w-full bg-white py-20 px-6">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-14">
+        
+        {/* Left Content */}
+        <div className="flex-1">
+          <p className="text-orange-500 font-semibold mb-3 flex items-center gap-2">
+            🚀 Formula For Growth
+          </p>
 
-    const settings = {
-        dots: false,
-        infinite: true,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        arrows: false,
-        autoplay: true,
-        cssEase: "linear",
-        responsive: [
-            {
-                breakpoint: 1200,
-                settings: {
-                    slidesToShow: 3,
-                }
-            },
-            {
-                breakpoint: 1000,
-                settings: {
-                    slidesToShow: 2,
-                }
-            },
-            {
-                breakpoint: 530,
-                settings: {
-                    slidesToShow: 1,
-                }
-            }
-        ]
-    };
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-5">
+            Who can join {" "}
+            <span className="text-orange-500">Apex Technologies</span>
+          </h1>
 
-    return (
-        <section className="bg-deepSlate" id="mentor" >
-            <div className='container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4 relative'>
-                <h2 className="text-midnight_text text-5xl font-semibold">Meet with our <br /> mentor.</h2>
+          <p className="text-gray-600 text-lg mb-8 max-w-xl">
+            Our program can suit to a fresher who need a clear direction to their career and  also for working professional who wants  growth in their career or to switch their career into IT sector they can join Aapvex Technologies.
+            But we expect from Student not to came with expertise but came with willingness to learn the new technology and the right guidance, we will here to support you. 
+          </p>
 
-                <Slider {...settings}>
-                    {MentorData.map((items, i) => (
-                        <div key={i}>
-                            <div className='m-3 py-14 md:my-10 text-center'>
-                                <div className="relative">
-                                    <Image src={`${getImagePrefix()}${items.imgSrc}`} alt="user-image" width={306} height={0} className="inline-block m-auto" />
-                                    <div className="absolute right-[84px] bottom-[102px] bg-white rounded-full p-4">
-                                        <Image src={`${getImagePrefix()}images/mentor/linkedin.svg`}alt="linkedin-image" width={25} height={24} />
-                                    </div>
-                                </div>
-                                <div className="-mt-10">
-                                    <h3 className='text-2xl font-semibold text-lightblack'>{items.name}</h3>
-                                    <h4 className='text-lg font-normal text-lightblack pt-2 opacity-50'>{items.profession}</h4>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </Slider>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <button className="bg-orange-500 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-orange-600 transition">
+              BOOK FREE DEMO
+            </button>
+
+            <button className="border border-orange-500 text-orange-500 font-semibold px-8 py-3 rounded-lg hover:bg-orange-50 transition flex items-center gap-2">
+              ▶ Get Me a Job
+            </button>
+          </div>
+        </div>
+
+        {/* Right Video Preview */}
+        <div className="flex-1">
+          <div className="relative w-full h-64 md:h-80 lg:h-96 rounded-2xl bg-gray-100 shadow-xl overflow-hidden">
+            
+            {/* Optional Thumbnail Image */}
+            {/* 
+            <Image
+              src="/video-thumbnail.jpg"
+              alt="Video Preview"
+              fill
+              className="object-cover"
+            />
+            */}
+
+            {/* Play Button */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="bg-white rounded-full p-5 shadow-lg cursor-pointer hover:scale-105 transition">
+                <svg
+                  className="w-9 h-9 text-red-600 ml-1"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
             </div>
-        </section>
-    );
-}
 
-export default Mentor
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}

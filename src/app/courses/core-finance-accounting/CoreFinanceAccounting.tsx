@@ -1,10 +1,63 @@
 "use client";
-
 import * as Accordion from "@radix-ui/react-accordion";
 import SyllabusViewer from "./SyllabusViewer";
 import CareerJourney from "./CareerJourney";
 import FAQSection from "./FAQSection";
 import TrustMetrics from "./TrustMetric";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
+const MySwal = withReactContent(Swal);
+
+
+export const openCTAForm = (type: string) => {
+    MySwal.fire({
+        title: type,
+        html: `
+      <input id="name" class="swal2-input" placeholder="Full Name">
+      <input id="email" class="swal2-input" placeholder="Email">
+      <input id="mobile" class="swal2-input" placeholder="Mobile">
+      <select id="profile" class="swal2-input">
+        <option value="">Select Profile</option>
+        <option value="Fresher">Fresher</option>
+        <option value="Working Professional">Working Professional</option>
+        <option value="Career Switcher">Career Switcher</option>
+      </select>
+    `,
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: "Submit",
+        cancelButtonText: "Cancel",
+        preConfirm: async () => {
+            const name = (document.getElementById("name") as HTMLInputElement).value;
+            const email = (document.getElementById("email") as HTMLInputElement).value;
+            const mobile = (document.getElementById("mobile") as HTMLInputElement).value;
+            const profile = (document.getElementById("profile") as HTMLSelectElement).value;
+
+            if (!name || !email || !mobile || !profile) {
+                MySwal.showValidationMessage("All fields are required");
+                return;
+            }
+
+            try {
+                const res = await fetch("/api/cta-enquiry", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, mobile, profile }),
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || "Submission failed");
+                return result;
+            } catch (err: any) {
+                MySwal.showValidationMessage(err.message);
+            }
+        },
+    }).then((result) => {
+        if (result.isConfirmed) {
+            MySwal.fire("Success", "Your enquiry has been submitted!", "success");
+        }
+    });
+};
 
 export default function CoreFinanceAccounting() {
     return (
@@ -36,15 +89,27 @@ export default function CoreFinanceAccounting() {
                         </ul>
 
                         <div className="mt-6 flex gap-4 flex-wrap">
-                            <button className="bg-primary text-white px-6 py-3 rounded-lg">
+                            <button
+                                className="bg-primary text-white px-6 py-3 rounded-lg"
+                                onClick={() => openCTAForm("Enquire Now")}
+                            >
                                 Enquire Now
                             </button>
-                            <button className="border border-primary text-primary px-6 py-3 rounded-lg">
+
+                            <button
+                                className="border border-primary text-primary px-6 py-3 rounded-lg"
+                                onClick={() => openCTAForm("Book a Free Demo")}
+                            >
                                 Book a Free Demo
                             </button>
-                            <button className="bg-gray-900 text-white px-6 py-3 rounded-lg">
+
+                            <button
+                                className="bg-gray-900 text-white px-6 py-3 rounded-lg"
+                                onClick={() => openCTAForm("Request a Callback")}
+                            >
                                 Request a Callback
                             </button>
+
                         </div>
                     </div>
                 </div>
@@ -56,8 +121,54 @@ export default function CoreFinanceAccounting() {
                         <h3 className="text-xl font-bold mb-4 text-primary">
                             Enquire Now
                         </h3>
+                        <form
+                            className="space-y-3"
+                            onSubmit={async (e) => {
+                                e.preventDefault();
+                                const form = e.currentTarget;
+                                const data = {
+                                    name: (form.elements[0] as HTMLInputElement).value,
+                                    email: (form.elements[1] as HTMLInputElement).value,
+                                    mobile: (form.elements[2] as HTMLInputElement).value,
+                                    profile: (form.elements[3] as HTMLSelectElement).value,
+                                };
 
-                        <form className="space-y-3">
+                                try {
+                                    const res = await fetch("/api/enquiries", {
+                                        method: "POST",
+                                        headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify(data),
+                                    });
+
+                                    const result = await res.json();
+
+                                    if (res.ok) {
+                                        await MySwal.fire({
+                                            title: "Success",
+                                            text: result.message,
+                                            icon: "success",
+                                            confirmButtonText: "OK",
+                                        });
+                                        form.reset();
+                                    } else {
+                                        await MySwal.fire({
+                                            title: "Error",
+                                            text: result.error,
+                                            icon: "error",
+                                            confirmButtonText: "OK",
+                                        });
+                                    }
+                                } catch (error) {
+                                    console.error(error);
+                                    await MySwal.fire({
+                                        title: "Error",
+                                        text: "Something went wrong!",
+                                        icon: "error",
+                                        confirmButtonText: "OK",
+                                    });
+                                }
+                            }}
+                        >
                             <input
                                 type="text"
                                 placeholder="Full Name"
@@ -105,7 +216,7 @@ export default function CoreFinanceAccounting() {
                 <h2 className="text-3xl font-bold text-center text-[#0b1444] mb-12">
                     Course Objectives
                 </h2>
-                
+
 
                 {accordionItem(
                     "1",
@@ -175,7 +286,7 @@ export default function CoreFinanceAccounting() {
                             19 Nov 2024*
                         </div>
 
-                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition">
+                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
                             Enquire Now
                         </button>
                     </div>
@@ -191,7 +302,7 @@ export default function CoreFinanceAccounting() {
                             23 Nov 2024*
                         </div>
 
-                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition">
+                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
                             Enquire Now
                         </button>
                     </div>
@@ -206,7 +317,7 @@ export default function CoreFinanceAccounting() {
                             26 Nov 2024*
                         </div>
 
-                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition">
+                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
                             Enquire Now
                         </button>
                     </div>
@@ -221,7 +332,7 @@ export default function CoreFinanceAccounting() {
                     <p className="text-gray-600 mb-6">
                         We can set up a batch at your convenient time.
                     </p>
-                    <button className="bg-[#0b1444] text-white px-10 py-4 rounded-lg shadow-lg hover:bg-black transition">
+                    <button className="bg-[#0b1444] text-white px-10 py-4 rounded-lg shadow-lg hover:bg-black transition" onClick={() => openCTAForm("Talk to Advisor")}>
                         Talk to Advisor
                     </button>
                 </div>

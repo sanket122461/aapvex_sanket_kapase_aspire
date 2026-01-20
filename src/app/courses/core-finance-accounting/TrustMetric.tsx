@@ -2,7 +2,7 @@
 
 export default function TrustMetrics() {
   return (
-    <section className="mt-24 bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+    <section className="mt-12 bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
 
       {/* Top Row */}
       <div className="flex flex-col lg:flex-row justify-between items-center gap-6">

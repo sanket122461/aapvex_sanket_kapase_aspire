@@ -1,115 +1,103 @@
 "use client";
+import { useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Icon } from "@iconify/react/dist/iconify.js";
+import { Icon } from "@iconify/react";
 import { courseData } from "@/app/api/data";
-import { getImagePrefix } from "@/utils/util";
 
 const Courses = () => {
+  const [showAll, setShowAll] = useState(false);
 
-    const settings = {
-        dots: false,
-        infinite: true,
-        slidesToShow: 3,
-        slidesToScroll: 2,
-        arrows: false,
-        autoplay: true,
-        speed: 500,
-        cssEase: "linear",
-        responsive: [
-            {
-                breakpoint: 1200,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 600,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    dots: false
-                }
-            }
-        ]
-    };
+  const sliderSettings = {
+    dots: false,
+    infinite: false, // 🚫 NO BACKWARD / LOOP
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    arrows: false,
+    autoplay: false,
+    speed: 500,
+    responsive: [
+      { breakpoint: 1024, settings: { slidesToShow: 2 } },
+      { breakpoint: 640, settings: { slidesToShow: 1 } },
+    ],
+  };
 
-    const renderStars = (rating: number) => {
-        const fullStars = Math.floor(rating);
-        const halfStars = rating % 1 >= 0.5 ? 1 : 0;
-        const emptyStars = 5 - fullStars - halfStars;
+  const renderStars = (rating: number) =>
+    [...Array(5)].map((_, i) => (
+      <Icon
+        key={i}
+        icon={i < Math.round(rating) ? "mdi:star" : "mdi:star-outline"}
+        className="text-yellow-400 text-lg"
+      />
+    ));
 
-        return (
-            <>
-                {Array(fullStars).fill(<Icon icon="tabler:star-filled" className="text-yellow-500 text-xl inline-block" />)}
-                {halfStars > 0 && <Icon icon="tabler:star-half-filled" className="text-yellow-500 text-xl inline-block" />}
-                {Array(emptyStars).fill(<Icon icon="tabler:star-filled" className="text-gray-400 text-xl inline-block" />)}
-            </>
-        );
-    };
+  const CourseCard = ({ course }: any) => (
+    <Link href={`/courses/${course.slug}`}>
+      <div className="cursor-pointer bg-white p-8 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+        <h3 className="text-2xl font-bold mb-2">{course.heading}</h3>
+        <p className="text-gray-600 mb-4">{course.name}</p>
 
-    return (
-        <section id="courses">
-            <div className='container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4'>
-                <div className="sm:flex justify-between items-center mb-20">
-                    <h2 className="text-midnight_text text-4xl lg:text-5xl font-semibold mb-5 sm:mb-0">Popular courses.</h2>
-                    <Link href={'/'} className="text-primary text-lg font-medium hover:tracking-widest duration-500">Explore courses&nbsp;&gt;&nbsp;</Link>
-                </div>
-                <Slider {...settings}>
-                    {courseData.map((items, i) => (
-                        <div key={i}>
-                            <div className='bg-white m-3 mb-12 px-3 pt-3 pb-12 shadow-course-shadow rounded-2xl h-full'>
-                                <div className="relative rounded-3xl">
-                                    <Image src={`${getImagePrefix()}${items.imgSrc}`} alt="course-image" width={389} height={262} className="m-auto clipPath" />
-                                    <div className="absolute right-5 -bottom-2 bg-secondary rounded-full p-6">
-                                        <h3 className="text-white uppercase text-center text-sm font-medium">best <br /> seller</h3>
-                                    </div>
-                                </div>
+        <div className="flex items-center gap-2 mb-4">
+          <span className="font-semibold">{course.rating}</span>
+          <div className="flex">{renderStars(course.rating)}</div>
+        </div>
 
-                                <div className="px-3 pt-6">
-                                    <Link href="#" className='text-2xl font-bold text-black max-w-75% inline-block'>{items.heading}</Link>
-                                    <h3 className='text-base font-normal pt-6 text-black/75'>{items.name}</h3>
-                                    <div className="flex justify-between items-center py-6 border-b">
-                                        <div className="flex items-center gap-4">
-                                            <h3 className="text-red-700 text-2xl font-medium">{items.rating}</h3>
-                                            <div className="flex">
-                                                {renderStars(items.rating)} {/* Dynamic stars */}
-                                            </div>
-                                        </div>
-                                        <h3 className="text-3xl font-medium">${items.price}</h3>
-                                    </div>
-                                    <div className="flex justify-between pt-6">
-                                        <div className="flex gap-4">
-                                            <Icon
-                                                icon="solar:notebook-minimalistic-outline"
-                                                className="text-primary text-xl inline-block me-2"
-                                            />
-                                            <h3 className="text-base font-medium text-black opacity-75">{items.classes} classes</h3>
-                                        </div>
-                                        <div className="flex gap-4">
-                                            <Icon
-                                                icon="solar:users-group-rounded-linear"
-                                                className="text-primary text-xl inline-block me-2"
-                                            />
-                                            <h3 className="text-base font-medium text-black opacity-75">{items.students} students</h3>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </Slider>
-            </div>
-        </section>
-    );
-}
+        <div className="flex justify-between text-sm text-gray-600 mb-4">
+          <span>{course.classes} Classes</span>
+          <span>{course.students}+ Students</span>
+        </div>
+
+        <div className="flex justify-between items-center border-t pt-4">
+          <span className="font-medium">₹{course.price}</span>
+          <span className="text-primary font-semibold">View Details →</span>
+        </div>
+      </div>
+    </Link>
+  );
+
+  return (
+    <section id="courses" className="py-20">
+      <div className="container mx-auto lg:max-w-screen-xl px-4">
+
+        <div className="flex justify-between items-center mb-16">
+          <h2 className="text-4xl font-bold">Popular Courses</h2>
+        </div>
+
+        {/* SLIDER (ONLY 3 COURSES) */}
+        {!showAll && (
+          <Slider {...sliderSettings}>
+            {courseData.slice(0, 3).map((course, i) => (
+              <div key={i} className="px-4">
+                <CourseCard course={course} />
+              </div>
+            ))}
+          </Slider>
+        )}
+
+        {/* ALL COURSES GRID */}
+        {showAll && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {courseData.map((course, i) => (
+              <CourseCard key={i} course={course} />
+            ))}
+          </div>
+        )}
+
+        {/* SHOW MORE / LESS */}
+        <div className="mt-14 text-center">
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="px-8 py-3 rounded-full bg-primary text-white font-semibold shadow-lg hover:scale-105 transition"
+          >
+            {showAll ? "Show Less" : "Show More"}
+          </button>
+        </div>
+
+      </div>
+    </section>
+  );
+};
 
 export default Courses;

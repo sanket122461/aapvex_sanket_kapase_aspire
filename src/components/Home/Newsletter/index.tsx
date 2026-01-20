@@ -1,36 +1,176 @@
-import { getImagePrefix } from "@/utils/util";
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
+import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-const Newsletter = () => {
-    const isProd = process.env.NODE_ENV === "production";
+const reviews = [
+  {
+    name: "Sanket Kapase",
+    date: "15 January 2026",
+    text:
+      "i am sure ",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "Sanket kapase",
+    date: "14 January 2026",
+    text:
+      "sanket kapse",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "Sanket kapse",
+    date: "10 January 2026",
+    text:
+      "SAnket Kapse",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "sanket kapse",
+    date: "9 January 2026",
+    text:
+      "sanket kapse",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "Sanket Kapase",
+    date: "15 January 2026",
+    text:
+      "i am sure ",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "Sanket kapase",
+    date: "14 January 2026",
+    text:
+      "sanket kapse",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "Sanket kapse",
+    date: "10 January 2026",
+    text:
+      "SAnket Kapse",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  {
+    name: "sanket kapse",
+    date: "9 January 2026",
+    text:
+      "sanket kapse",
+    avatar:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+  },
+  
+];
 
-    return (
-        <section>
-            <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-                <div className="grid grid-cols-1 gap-y-10 gap-x-6 md:grid-cols-12 xl:gap-x-8">
-                    <div className={`col-span-12 ${isProd ? 'bg-newsletter-bg-2' : 'bg-newsletter-bg'} bg-contain bg-no-repeat`}>
-                        <div className="mb-10 mt-24 lg:mx-64 lg:my-24">
-                            <h3 className="text-4xl md:text-5xl text-center font-semibold text-white mb-3">Newsletter.</h3>
-                            <h3 className="text-base font-normal text-white/75 text-center mb-8">
-                                Subscrible our newsletter for discounts, <br /> promo and many more.
-                            </h3>
-                            <div>
-                                <div className="relative text-white focus-within:text-white flex flex-row-reverse rounded-full pt-5 lg:pt-0">
-                                    <input type="Email address" name="q" className="py-6 lg:py-8 text-sm md:text-lg w-full mx-3 text-black rounded-full pl-8 focus:outline-none focus:text-black" placeholder="Enter your email address" autoComplete="off" />
-                                    <div className="absolute inset-y-0 right-0 flex items-center pr-6 pt-5 lg:pt-0">
-                                        <button type="submit" className="p-3 lg:p-5 focus:outline-none focus:shadow-outline bg-ultramarine hover:bg-midnightblue duration-150 ease-in-out rounded-full">
-                                            <Image src={`${getImagePrefix()}images/newsletter/send.svg`} alt="send-icon" width={30} height={30} />
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+export default function SuccessStories() {
+  const sliderRef = useRef<HTMLDivElement>(null);
 
+  const scroll = (dir: "left" | "right") => {
+    if (!sliderRef.current) return;
+    sliderRef.current.scrollBy({
+      left: dir === "left" ? -350 : 350,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <section className="py-20 px-4">
+      {/* Heading */}
+      <div className="text-center mb-12">
+        <h2 className="text-4xl font-bold">
+          Our Success Lies In Our Learner&apos;s,{" "}
+          <span className="text-orange-500">Success</span> Stories
+        </h2>
+        <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+          Explore our student’s experiences and discover how we've helped them
+          achieve their goals through excellence and dedication.
+        </p>
+      </div>
+
+      {/* Slider */}
+      <div className="relative max-w-7xl mx-auto">
+        {/* Left Arrow */}
+        <button
+          onClick={() => scroll("left")}
+          className="absolute left-0 top-1/2 -translate-y-1/2 bg-white border p-3 rounded-full shadow-md z-10"
+        >
+          <FaChevronLeft />
+        </button>
+
+        {/* Cards */}
+        <div
+          ref={sliderRef}
+          className="flex gap-6 overflow-x-auto scroll-smooth px-12"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {reviews.map((item, i) => (
+            <div
+              key={i}
+              className="min-w-[300px] bg-white rounded-xl p-5 shadow-md"
+            >
+              {/* Header */}
+              <div className="flex items-center gap-3 mb-3">
+                {item.avatar.startsWith("http") ? (
+                  <Image
+                    src={item.avatar}
+                    alt={item.name}
+                    width={40}
+                    height={40}
+                    className="rounded-full"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold">
+                    {item.avatar}
+                  </div>
+                )}
+
+                <div>
+                  <h4 className="font-semibold text-sm">{item.name}</h4>
+                  <p className="text-xs text-gray-500">{item.date}</p>
                 </div>
-            </div>
-        </section>
-    )
-}
 
-export default Newsletter;
+                <Image
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/512px-Google_%22G%22_Logo.svg.png"
+                  alt="Google"
+                  width={18}
+                  height={18}
+                  className="ml-auto"
+                />
+              </div>
+
+              {/* Stars */}
+              <div className="flex text-yellow-400 mb-3">
+                {[...Array(5)].map((_, i) => (
+                  <FaStar key={i} size={14} />
+                ))}
+              </div>
+
+              {/* Text */}
+              <p className="text-sm text-gray-700 line-clamp-4">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Right Arrow */}
+        <button
+          onClick={() => scroll("right")}
+          className="absolute right-0 top-1/2 -translate-y-1/2 bg-white border p-3 rounded-full shadow-md z-10"
+        >
+          <FaChevronRight />
+        </button>
+      </div>
+    </section>
+  );
+}

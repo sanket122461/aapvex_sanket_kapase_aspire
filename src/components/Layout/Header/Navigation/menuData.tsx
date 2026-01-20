@@ -40,6 +40,6 @@ export const headerData: HeaderItem[] = [
   },
   { label: "About", href: "/about-us" },
   { label: "Contact", href: "/contact" },
-  { label: "Testimonial", href: "/#testimonial" },
-  { label: "Docs", href: "/documentation" },
+  { label: "placement", href: "/placement" },
+  { label: "testimonial", href: "/testimonial" },
 ];

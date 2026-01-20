@@ -1,97 +1,106 @@
 "use client";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import React from "react";
+
 import Image from "next/image";
-import { Icon } from "@iconify/react/dist/iconify.js";
-import { TestimonialData } from "@/app/api/data";
-import { getImagePrefix } from "@/utils/util";
 
-const Testimonial = () => {
+export default function AlumniWorksAt() {
+  const logos = [
+    "/logos/omfys.png",
+    "/logos/knorex.png",
+    "/logos/maven.png",
+    "/logos/nimap.png",
+    "/logos/dimakh.png",
+    "/logos/ib.png",
+    "/logos/articulate.png",
+    "/logos/dell.png",
+    "/logos/realizer.png",
+    "/logos/acer.png",
+    "/logos/adobe.png",
+    "/logos/amazon.png",
+    "/logos/ebay.png",
+    "/logos/foxtech.png",
+    "/logos/infosys.png",
+    "/logos/itc.png",
+    "/logos/lg.png",
+    "/logos/slack.png",
+    "/logos/techmahindra.png",
+    "/logos/wipro.png",
+  ];
 
-    const settings = {
-        dots: true,
-        dotsClass: "slick-dots",
-        infinite: true,
-        slidesToShow: 3,
-        slidesToScroll: 2,
-        arrows: false,
-        autoplay: true,
-        cssEase: "linear",
-        responsive: [
-            {
-                breakpoint: 1200,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 800,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    dots: false
-                }
-            },
-            {
-                breakpoint: 600,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    infinite: true,
-                    dots: false
-                }
-            }
-        ]
-    };
+  const rows = [
+    { width: "90%", start: 0, count: 7, dir: "forward" },
+    { width: "75%", start: 7, count: 6, dir: "backward" },
+    { width: "60%", start: 13, count: 5, dir: "forward" },
+    { width: "50%", start: 18, count: 4, dir: "backward" },
+  ];
 
-    const renderStars = (rating: number) => {
-        const fullStars = Math.floor(rating);
-        const halfStars = rating % 1 >= 0.5 ? 1 : 0;
-        const emptyStars = 5 - fullStars - halfStars;
+  return (
+    <>
+      <section className="w-full py-16 overflow-hidden">
 
-        return (
-            <>
-                {Array(fullStars).fill(<Icon icon="tabler:star-filled" className="text-yellow-500 text-xl inline-block" />)}
-                {halfStars > 0 && <Icon icon="tabler:star-half-filled" className="text-yellow-500 text-xl inline-block" />}
-                {Array(emptyStars).fill(<Icon icon="tabler:star-filled" className="text-gray-400 text-xl inline-block" />)}
-            </>
-        );
-    };
+        {/* Heading */}
+        <div className="flex justify-center mb-14">
+          <h2 className="bg-white px-6 py-3 rounded-xl shadow text-2xl md:text-3xl font-bold">
+            Our Alumni <span className="text-orange-500">Works At</span>
+          </h2>
+        </div>
 
-    return (
-        <section id="testimonial">
-            <div className='container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4'>
-                <Slider {...settings}>
-                    {TestimonialData.map((items, i) => (
-                        <div key={i}>
-                            <div className={`bg-white rounded-2xl m-4 p-5 my-20 relative ${i % 2 ? 'shadow-testimonial-shadow2' : 'shadow-testimonial-shadow1'}`}>
-                                <div className="absolute top-[-45px]">
-                                    <Image src={`${getImagePrefix()}${items.imgSrc}`}
-                                        alt={items.name} width={100} height={100} className="inline-block" />
-                                </div>
-                                <h4 className='text-base font-normal text-darkgray my-4'>{items.comment}</h4>
-                                <div className="flex justify-between items-center">
-                                    <div>
-                                        <h3 className='text-lg font-medium text-darkbrown pt-4 pb-2'>{items.name}</h3>
-                                        <h3 className='text-sm font-normal text-lightgray pb-2'>{items.profession}</h3>
-                                    </div>
-                                    <div className="flex">
-                                        {renderStars(items.rating)}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </Slider>
+        {/* Rows */}
+        <div className="space-y-12">
+          {rows.map((row, rowIndex) => (
+            <div
+              key={rowIndex}
+              className="mx-auto overflow-hidden"
+              style={{ width: row.width }}
+            >
+              <div
+                className={`flex gap-6 ${
+                  row.dir === "forward"
+                    ? "animate-forward"
+                    : "animate-backward"
+                }`}
+              >
+                {[...logos.slice(row.start, row.start + row.count),
+                  ...logos.slice(row.start, row.start + row.count)
+                ].map((logo, index) => (
+                  <div
+                    key={index}
+                    className="min-w-[200px] h-[100px] bg-white rounded-xl shadow-lg border flex items-center justify-center"
+                  >
+                    <Image
+                      src={logo}
+                      alt="Company Logo"
+                      width={140}
+                      height={60}
+                      className="object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-        </section>
-    );
-};
+          ))}
+        </div>
+      </section>
 
-export default Testimonial;
+      {/* Animations */}
+      <style jsx global>{`
+        @keyframes scrollForward {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+
+        @keyframes scrollBackward {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+
+        .animate-forward {
+          animation: scrollForward 28s linear infinite;
+        }
+
+        .animate-backward {
+          animation: scrollBackward 28s linear infinite;
+        }
+      `}</style>
+    </>
+  );
+}

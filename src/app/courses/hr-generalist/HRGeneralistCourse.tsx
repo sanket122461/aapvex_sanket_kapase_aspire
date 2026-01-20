@@ -4,6 +4,62 @@ import * as Accordion from "@radix-ui/react-accordion";
 import SyllabusViewer from "./SyllabusViewer";
 import CareerJourney from "./CareerJourney";
 import FAQSection from "./FAQSection";
+import TrustMetrics from "./TrustMetric";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
+import { useState } from "react";
+const MySwal = withReactContent(Swal);
+
+export const openCTAForm = (type: string) => {
+    MySwal.fire({
+        title: type,
+        html: `
+      <input id="name" class="swal2-input" placeholder="Full Name">
+      <input id="email" class="swal2-input" placeholder="Email">
+      <input id="mobile" class="swal2-input" placeholder="Mobile">
+      <select id="profile" class="swal2-input">
+        <option value="">Select Profile</option>
+        <option value="Fresher">Fresher</option>
+        <option value="Working Professional">Working Professional</option>
+        <option value="Career Switcher">Career Switcher</option>
+      </select>
+    `,
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: "Submit",
+        cancelButtonText: "Cancel",
+        preConfirm: async () => {
+            const name = (document.getElementById("name") as HTMLInputElement).value;
+            const email = (document.getElementById("email") as HTMLInputElement).value;
+            const mobile = (document.getElementById("mobile") as HTMLInputElement).value;
+            const profile = (document.getElementById("profile") as HTMLSelectElement).value;
+
+            if (!name || !email || !mobile || !profile) {
+                MySwal.showValidationMessage("All fields are required");
+                return;
+            }
+
+            try {
+                const res = await fetch("/api/cta-enquiry", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, mobile, profile }),
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || "Submission failed");
+                return result;
+            } catch (err: any) {
+                MySwal.showValidationMessage(err.message);
+            }
+        },
+    }).then((result) => {
+        if (result.isConfirmed) {
+            MySwal.fire("Success", "Your enquiry has been submitted!", "success");
+        }
+    });
+};
+
 
 export default function HRGeneralistCourse() {
     return (
@@ -31,15 +87,27 @@ export default function HRGeneralistCourse() {
                         </ul>
 
                         <div className="mt-6 flex gap-4 flex-wrap">
-                            <button className="bg-primary text-white px-6 py-3 rounded-lg">
-                                Enquire Now for Course Details
+                            <button
+                                className="bg-primary text-white px-6 py-3 rounded-lg"
+                                onClick={() => openCTAForm("Enquire Now")}
+                            >
+                                Enquire Now
                             </button>
-                            <button className="border border-primary text-primary px-6 py-3 rounded-lg">
+
+                            <button
+                                className="border border-primary text-primary px-6 py-3 rounded-lg"
+                                onClick={() => openCTAForm("Book a Free Demo")}
+                            >
                                 Book a Free Demo
                             </button>
-                            <button className="bg-gray-900 text-white px-6 py-3 rounded-lg">
+
+                            <button
+                                className="bg-gray-900 text-white px-6 py-3 rounded-lg"
+                                onClick={() => openCTAForm("Request a Callback")}
+                            >
                                 Request a Callback
                             </button>
+
                         </div>
                     </div>
                 </div>
@@ -52,7 +120,54 @@ export default function HRGeneralistCourse() {
                             Enquire Now
                         </h3>
 
-                        <form className="space-y-3">
+                        <form
+                            className="space-y-3"
+                            onSubmit={async (e) => {
+                                e.preventDefault();
+                                const form = e.currentTarget;
+                                const data = {
+                                    name: (form.elements[0] as HTMLInputElement).value,
+                                    email: (form.elements[1] as HTMLInputElement).value,
+                                    mobile: (form.elements[2] as HTMLInputElement).value,
+                                    profile: (form.elements[3] as HTMLSelectElement).value,
+                                };
+
+                                try {
+                                    const res = await fetch("/api/enquiries", {
+                                        method: "POST",
+                                        headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify(data),
+                                    });
+
+                                    const result = await res.json();
+
+                                    if (res.ok) {
+                                        await MySwal.fire({
+                                            title: "Success",
+                                            text: result.message,
+                                            icon: "success",
+                                            confirmButtonText: "OK",
+                                        });
+                                        form.reset();
+                                    } else {
+                                        await MySwal.fire({
+                                            title: "Error",
+                                            text: result.error,
+                                            icon: "error",
+                                            confirmButtonText: "OK",
+                                        });
+                                    }
+                                } catch (error) {
+                                    console.error(error);
+                                    await MySwal.fire({
+                                        title: "Error",
+                                        text: "Something went wrong!",
+                                        icon: "error",
+                                        confirmButtonText: "OK",
+                                    });
+                                }
+                            }}
+                        >
                             <input
                                 type="text"
                                 placeholder="Full Name"
@@ -90,57 +205,70 @@ export default function HRGeneralistCourse() {
                 </div>
 
             </div>
+            {/* Trust Metrics */}
+            <TrustMetrics />
 
 
             {/* Accordion SEO Content */}
             <Accordion.Root type="single" collapsible className="space-y-5 mt-16">
+                <h2 className="text-3xl font-bold text-center text-[#0b1444] mb-12">
+                    Course Objectives
+                </h2>
+                <ExpandableText
+                    text={`AAPVEX Technologies is Pune's only professional training institute for HR Generalists, committed to empowering careers through industry-relevant knowledge. With in-depth experience in corporate practices and evolving business needs, AAPVEX supports individuals seeking clarity, confidence, and competence in their professional journey.
+                    Our approach emphasizes practical understanding, industry relevance, career guidance, and local applicability.
+                    When someone approaches AAPVEX Technologies to inquire about a career in the HR field or to learn more about the HR Generalist Course, we usually begin by dispelling a common misconception. HR work isn't about sitting with files all day or simply memorizing policies; in real offices, HR is about interacting with people, patiently following up, coordinating teams, handling small problems before they escalate, and keeping everything running smoothly. The HR Generalist training in Pune at AAPVEX Technologies is designed to reflect this reality. 
+                    Our HR Generalist program in Pune provides insights into how HR departments actually function in Indian companies. It guides you on what happens on a typical workday, what tasks are expected of HR teams, and what managers expect from HR.
+                    You won't find heavy theory or complex jargon in AAPVEX Technologies' HR Generalist Course. The aim is to give you a clear picture so you don't feel overwhelmed when you step into an HR role.
+                    If you are seriously considering starting or advancing your career in the HR field, this course will help you understand exactly what the job entails. `}
+                />
 
                 {accordionItem(
                     "1",
-                    "What is HR Generalist?",
-                    "HR Generalist is a core human resource role responsible for managing multiple HR functions within an organization. This role exists to handle day-to-day HR operations such as employee coordination, HR documentation, basic compliance support, and people-related processes. HR Generalists play a key role in connecting employees, management, and company policies. The HR Generalist course is designed to prepare candidates for real-world HR environments rather than just academic concepts. These skills are relevant across IT companies, service industries, manufacturing units, startups, and corporate offices."
+                    "What HR Generalist Work Looks Like in Reality",
+                    "An HR generalist typically handles multiple tasks simultaneously. Some days involve coordinating with employees. Other days involve assisting with paperwork, follow-ups, or ensuring compliance with basic regulations. You often act as a link between employees, managers, and company policies.Our HR Generalist training in Pune explains how HR functions in various office settings, including IT companies, factories, service organizations, startups, and corporate setups. Instead of memorizing definitions, AAPVEX Technologies will teach you how daily HR tasks are handled and why they are important."
                 )}
 
                 {accordionItem(
                     "2",
-                    "Why Choose HR Generalist Training?",
-                    "HR Generalist training is valuable because HR professionals are required in every organization, regardless of industry size or domain. Companies prefer HR Generalists who can handle multiple responsibilities instead of focusing on only one HR function. This course increases career flexibility and job stability by preparing learners for practical HR roles. Organizations hire HR Generalists to manage workforce operations, support employee engagement, and ensure smooth HR processes. For those starting or shifting careers, HR Generalist training provides a strong foundation in human resources."
+                    "Why do many people choose AAPVEX Technologies' HR Generalist Course as a career path?",
+                    "Every organization needs someone to properly manage its people processes. The size of the organization doesn't matter. The industry sector doesn't matter. What matters is that everything runs smoothly.The role of an HR Generalist attracts many people because the skills involved are applicable across various industries. Beginners get a proper start instead of working haphazardly. Working professionals and career changers get a structured way to enter the HR field without any confusion. A good understanding of the job provides a sense of stability, not just the allure of fancy job titles."
                 )}
 
                 {accordionItem(
                     "3",
-                    "Skills You Will Gain",
-                    "This HR Generalist course focuses on developing practical HR skill areas required in professional workplaces. Learners gain exposure to HR operations, employee lifecycle understanding, workplace communication, and HR process coordination. The training builds confidence in handling people-related scenarios, internal HR workflows, and basic organizational policies. These skills are transferable across industries and suitable for both growing companies and established organizations."
+                    "What you will learn in this program:",
+                    "As the HR Generalist training at AAPVEX Technologies, located in the Wakad area of Pune, progresses, you will become familiar with common HR responsibilities.This includes coordinating with employees, handling internal communication, understanding the employee journey within the company, and quietly supporting HR processes behind the scenes.Our HR Generalist Training focuses on handling situations professionally and understanding how HR supports the functioning of the business.Less emphasis is placed on tools and more on clarity, accountability, and confidence. These are the things that truly help you survive and thrive in the HR field, regardless of whether the company is small or large."
                 )}
 
                 {accordionItem(
                     "4",
-                    "Eligibility & Who Can Join",
-                    "This course is suitable for graduates from any educational background who want to build a career in human resources. Freshers can join to enter the HR field with clarity and practical understanding. Working professionals already involved in HR, administration, or operations can upgrade their skills for better roles. Career switchers from non-HR backgrounds can transition into HR with structured learning and guidance."
+                    "Who is AAPVEX Technologies' HR Generalist Program suitable for?",
+                    "The HR Generalist course in Pune at AAPVEX Technologies is best for Graduates in HR, Business Administration, Management, Psychology, Commerce, or Arts, etc.HR Professionals such as HR Executives, HR Officers, HR Coordinators, or HR Generalists can learn HR Generalist in Pune.Non-HR Background Professionals, such as those in Admin, Operations, Finance, or Customer Service, Team leads or supervisors.Entrepreneurs & Business Owners who handle recruitment, payroll, compliance, and employee issues should learn the HR Generalist Course.Career Switchers from IT, BPO, Sales, Teaching, or other fields into HR.People from any educational background who are genuinely interested in people-related roles can join this course.Many fresh graduates join this course to gain clarity before stepping into the HR field. Professionals already working in HR support, admin, or operations use this course to strengthen their foundation.I have also met many career changers who choose the HR field because they enjoy coordination and communication.With proper guidance, most of them manage this transition well. Our HR Generalist course is designed to help learners at different stages without unnecessary pressure."
                 )}
 
                 {accordionItem(
                     "5",
-                    "Prerequisites to Learn HR Generalist",
-                    "There are no strict prerequisites to start HR Generalist training. Prior HR experience is not mandatory. Basic communication skills, willingness to learn, and interest in people management are sufficient. Even candidates with career gaps or non-technical backgrounds can comfortably adapt to the learning process."
+                    "Do You Need Any Prior HR Experience?",
+                    "You don’t need previous HR experience to start HR Generalist course at AAPVEX Technologies Pune. Coming from an HR background is not compulsory. Basic communication skills, interest in working with people, and willingness to learn are enough.The learning starts from the basics and moves at a steady pace. Even if you have a career gap or come from a non-technical background, you can follow along comfortably. The idea is simple — build confidence step by step."
                 )}
 
                 {accordionItem(
                     "6",
-                    "Delivery Modes",
-                    "The HR Generalist training program is available in classroom, online instructor-led, weekend, and fast-track formats. All modes maintain consistent learning outcomes and practical exposure."
+                    "How is AAPVEX Technologies' HR Generalist training conducted?",
+                    "Some learners prefer classroom sessions, where they can interact directly and ask questions freely. Others, due to work responsibilities or location, opt for online, instructor-led sessions. Weekend and fast-track sessions are also available for those with busy schedules.Whichever path you choose, AAPVEX Technologies' HR Generalist training in Pune remains practical and focused on real-world human resources (HR) work."
                 )}
 
                 {accordionItem(
                     "7",
-                    "Career Opportunities After HR Generalist",
-                    "HR Generalist, HR Executive, HR Operations Executive, HR Coordinator, Talent Acquisition Executive, People Operations Associate, and HR Administrator."
+                    "Roles Learners Commonly Move Into",
+                    "After completing the AAPVEX Technologies' HR Generalist training, learners usually aim for roles like HR Generalist, HR Executive, HR Operations Executive, HR Coordinator, Talent Acquisition Executive, People Operations Associate, or HR Administrator. The exact role depends on your background and how you apply what you learn on the job."
                 )}
 
                 {accordionItem(
                     "8",
-                    "Why Choose Our Institute for HR Generalist?",
-                    "Our HR Generalist training is designed with a strong practical focus aligned to current industry expectations. The course reflects real HR workflows followed by companies in India. Learners receive interview preparation and career guidance to become confident and job-ready HR professionals."
+                    "Why Learners Choose to Train with Us",
+                    "We don’t sell big dreams or shortcuts. The training reflects how HR teams actually work in Indian companies. Guidance is straightforward, expectations are kept clear, and interview preparation is based on real questions candidates usually face.The focus stays on one thing — helping you understand your responsibilities properly so you can walk into work with confidence instead of confusion."
                 )}
 
             </Accordion.Root>
@@ -164,7 +292,7 @@ export default function HRGeneralistCourse() {
                             19 Nov 2024*
                         </div>
 
-                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition">
+                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
                             Enquire Now
                         </button>
                     </div>
@@ -180,7 +308,7 @@ export default function HRGeneralistCourse() {
                             23 Nov 2024*
                         </div>
 
-                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition">
+                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
                             Enquire Now
                         </button>
                     </div>
@@ -195,7 +323,7 @@ export default function HRGeneralistCourse() {
                             26 Nov 2024*
                         </div>
 
-                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition">
+                        <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
                             Enquire Now
                         </button>
                     </div>
@@ -210,7 +338,7 @@ export default function HRGeneralistCourse() {
                     <p className="text-gray-600 mb-6">
                         We can set up a batch at your convenient time.
                     </p>
-                    <button className="bg-[#0b1444] text-white px-10 py-4 rounded-lg shadow-lg hover:bg-black transition">
+                    <button className="bg-[#0b1444] text-white px-10 py-4 rounded-lg shadow-lg hover:bg-black transition" onClick={() => openCTAForm("Talk to Advisor")}>
                         Talk to Advisor
                     </button>
                 </div>
@@ -257,3 +385,32 @@ function accordionItem(value: string, title: string, content: string) {
         </Accordion.Item>
     );
 }
+// expandible text
+interface ExpandableTextProps {
+    text: string;
+}
+
+function ExpandableText({ text }: ExpandableTextProps) {
+    const [expanded, setExpanded] = useState(false);
+
+    return (
+        <div className="max-w-7xl mx-auto text-gray-700 leading-relaxed">
+            <p
+                className={`transition-all duration-300 overflow-hidden  ${expanded ? "max-h-[2000px]" : "max-h-[4.5em]"
+                    }`}
+            >
+                {text}
+            </p>
+
+            <button
+                onClick={() => setExpanded(!expanded)}
+                className="mt-2 text-blue-600 font-medium hover:underline"
+            >
+                {expanded ? "See less" : "See more"}
+            </button>
+        </div>
+    );
+}
+
+
+

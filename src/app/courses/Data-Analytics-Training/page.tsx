@@ -3,19 +3,18 @@ import SAPHRSuccessFactorsCourse from "./DataAnalytics";
 import PowerBi from "./DataAnalytics";
 
 export const metadata: Metadata = {
-  title: "Data Analytics Training Course | Practical Analytics Program",
+  title: "Data Analytics Training Course | Practical Industry-Focused Program",
 
   description:
-    "Learn Data Analytics with practical, industry-aligned training. Ideal for freshers and professionals. Build a data-driven career. Enquire now.",
+    "Learn Data Analytics through practical, industry-aligned training. Suitable for freshers and working professionals. Enquire today.",
 
   keywords: [
-    "Power BI Course",
-    "Power BI Training Institute",
-    "Power BI Course for Freshers",
-    "Data Analytics with Power BI",
-    "Business Intelligence Training",
-    "Power BI Certification Course",
-    "Power BI Career Course",
+    "Data Analytics Training",
+    "Data Analytics Course",
+    "Data Analyst Training",
+    "Data Analytics Course for Freshers",
+    "Business Analytics Training",
+    "Analytics Training Institute",
     
   ],
 
