@@ -1,29 +1,20 @@
-export const runtime = "nodejs";
-
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, message } = await req.json();
+    const body = await req.json();
 
-    if (!name || !email || !phone || !message) {
-      return NextResponse.json(
-        { error: "All fields required" },
-        { status: 400 }
-      );
-    }
-
-    await db.execute(
-      "INSERT INTO contact_enquiries (name, email, phone, message) VALUES (?, ?, ?, ?)",
-      [name, email, phone, message]
-    );
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error(error);
     return NextResponse.json(
-      { success: false },
+      {
+        success: true,
+        message: "Contact form received",
+        data: body,
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    return NextResponse.json(
+      { success: false, message: "Invalid request" },
       { status: 500 }
     );
   }
