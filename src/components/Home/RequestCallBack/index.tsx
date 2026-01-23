@@ -71,22 +71,19 @@ export default function RequestCallbackWhite() {
         {/* LEFT CONTENT */}
         <div className="text-gray-900">
           <h2 className="text-4xl font-bold leading-snug mb-6">
-            Invest In Your Future With{" "}
-            <span className="text-orange-500">Skills That Matter.</span>
+            Why learn with{" "}
+            <span className="text-orange-500">Aapvex Technologies.</span>
           </h2>
 
           <p className="text-gray-600 mb-10 leading-relaxed">
-            Investing in the right skills at the right place paves the way for
-            long-term career success and growth. AAPVEX Institute equips
-            you with industry-relevant expertise, ensuring you stay ahead in an
-            evolving job market.
+            Peoples usually choose us because of our straight forward approach. Course road map is clear so learner will never confuse at any point of his career. Our communication is clear and honest and focus is only on long term of growth.Our Goal is simple “help people to take better career decisions with the skill what they actually have”
           </p>
 
           <div className="space-y-6">
             <div className="bg-white border border-orange-200 rounded-xl p-5 shadow-sm">
-              <h4 className="font-semibold mb-2">Career Support</h4>
+              <h4 className="font-semibold mb-2">Career support and guidance</h4>
               <p className="text-gray-600 text-sm">
-                Resume building, interview coaching, and job placement support.
+                Learning the skills ,completing the course is not enough, Rather we have to do the upfront activities like resume building ,interview preparation and the implementation of the course in real project. We never make fake promises.
               </p>
             </div>
 
@@ -100,9 +97,9 @@ export default function RequestCallbackWhite() {
             </div>
 
             <div className="bg-white border border-orange-200 rounded-xl p-5 shadow-sm">
-              <h4 className="font-semibold mb-2">Company Tie-Ups</h4>
+              <h4 className="font-semibold mb-2">Learning modes that fit your life</h4>
               <p className="text-gray-600 text-sm">
-                Exclusive job opportunities with top companies.
+                Different people have different routine so they need flexible timings. Some prefer classroom sessions, some prefer online sessions, LED sessions so according to their flexibility we are conducting weekend batches, Fastrack batches for those managing multiple responsibilities.Whatever the mode of the batch we focus only on practical approach and the quality output.
               </p>
             </div>
           </div>

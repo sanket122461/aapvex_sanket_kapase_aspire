@@ -74,42 +74,42 @@ export default function PlacementPage() {
         {/* CAREER PLACEMENTS HERO SECTION */}
         {/* CAREER PLACEMENTS CARD */}
         <section className="mb-10">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="bg-white rounded-[32px] shadow-lg border p-10 lg:p-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="bg-white rounded-3xl shadow-lg border p-6 sm:p-8 lg:p-14">
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
 
                 {/* LEFT CONTENT */}
                 <div className="lg:col-span-2">
 
                   {/* LABEL */}
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-xl">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-100 flex items-center justify-center text-lg sm:text-xl">
                       🔍
                     </div>
-                    <span className="text-blue-600 font-semibold tracking-wide uppercase text-sm">
+                    <span className="text-blue-600 font-semibold tracking-wide uppercase text-xs sm:text-sm">
                       Career Placements
                     </span>
                   </div>
 
                   {/* TITLE */}
-                  <h2 className="text-4xl font-extrabold text-[#0b1444] leading-tight">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1444] leading-snug">
                     Students Successfully Placed from AAPVEX Technologies
                   </h2>
 
                   {/* DESCRIPTION */}
-                  <p className="text-gray-600 mt-6 max-w-2xl leading-relaxed">
+                  <p className="text-gray-600 mt-4 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed">
                     In today's fast-paced IT industry, a degree alone isn't enough to stand out.
                     With increasing competition, mastering real-world tools and technologies is key.
                   </p>
 
-                  <p className="text-gray-600 mt-4 max-w-2xl leading-relaxed">
+                  <p className="text-gray-600 mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base leading-relaxed">
                     At AAPEX TECHNOLOGIES, we offer practical, hands-on training so you're equipped with
                     industry-relevant skills and confidence to succeed in your tech career.
                   </p>
 
-                  {/* STATS CARDS */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
+                  {/* STATS */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-8 sm:mt-10">
                     {[
                       { value: "200+", label: "Students Trained", icon: "🎓" },
                       { value: "85%", label: "Placement Rate", icon: "📈" },
@@ -118,13 +118,15 @@ export default function PlacementPage() {
                     ].map((item, i) => (
                       <div
                         key={i}
-                        className="bg-[#f9fbff] rounded-2xl p-6 border text-center"
+                        className="bg-[#f9fbff] rounded-xl sm:rounded-2xl p-4 sm:p-6 border text-center"
                       >
-                        <div className="text-2xl mb-2">{item.icon}</div>
-                        <div className="text-2xl font-bold text-[#0b1444]">
+                        <div className="text-xl sm:text-2xl mb-1 sm:mb-2">
+                          {item.icon}
+                        </div>
+                        <div className="text-lg sm:text-2xl font-bold text-[#0b1444]">
                           {item.value}
                         </div>
-                        <div className="text-gray-500 text-sm mt-1">
+                        <div className="text-gray-500 text-xs sm:text-sm mt-1">
                           {item.label}
                         </div>
                       </div>
@@ -133,36 +135,37 @@ export default function PlacementPage() {
                 </div>
 
                 {/* RIGHT SIDE */}
-                <div className="space-y-8">
+                <div className="space-y-6 sm:space-y-8">
 
                   {/* IMAGE CARD */}
-                  <div className="bg-[#f9fbff] rounded-3xl p-6 border">
+                  <div className="bg-[#f9fbff] rounded-2xl sm:rounded-3xl p-4 sm:p-6 border">
                     <Image
                       src="/career-placement.png"
                       alt="Career Placement"
                       width={500}
                       height={400}
-                      className="w-full h-auto"
+                      className="w-full h-auto object-contain"
+                      priority
                     />
                   </div>
 
                   {/* CTA CARD */}
-                  <div className="bg-indigo-50 rounded-3xl p-8 border">
+                  <div className="bg-indigo-50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-indigo-100 flex items-center justify-center">
                         ❓
                       </div>
-                      <h3 className="text-lg font-bold text-[#0b1444]">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0b1444]">
                         Start Your Tech Career
                       </h3>
                     </div>
 
-                    <p className="text-gray-600 text-sm mb-6 leading-relaxed">
+                    <p className="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
                       Book a free consultation with our career advisors and explore how we can
                       help you achieve your tech goals.
                     </p>
 
-                    <button className="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition flex items-center justify-center gap-2">
+                    <button className="w-full bg-indigo-600 text-white py-3 sm:py-3.5 rounded-xl font-semibold hover:bg-indigo-700 transition text-sm sm:text-base">
                       Get Free Career Guidance →
                     </button>
                   </div>
@@ -173,6 +176,7 @@ export default function PlacementPage() {
             </div>
           </div>
         </section>
+
         <h1 className="text-4xl font-bold text-center text-[#0b1444]">
           Our Successfully Placed Students
         </h1>

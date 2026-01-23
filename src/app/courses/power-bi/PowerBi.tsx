@@ -69,10 +69,26 @@ export default function PowerBi() {
                 {/* LEFT SIDE – COURSE CONTENT (8 columns) */}
                 <div className="lg:col-span-8">
                     <h1 className="text-4xl font-bold text-primary mb-3">
-                        Become Job-Ready in Power BI for High-Demand Data Roles
+                        Job ready course in Power BI
                     </h1>
 
-                    <p className="text-gray-600 mb-6">
+                    {/* <p className="text-gray-600 mb-6">
+                        Nowadays the companies are worked on the huge amount of data ,which is not possible to process through traditional Excel operation . The power bhi has give solution to this problem, It give the insights from that data in a systematic way ,in a Dashboard format which help to the organisation for taking the future decisions. These all process done with very simple steps by using the tool named Power BI.
+                        <br />
+                        <br />
+                        <b>Who is this for : </b>
+                        His Power BI is suitable for fresher who are willing to need entry in Data engineering field. Also suitable for working professional who want to switch there career in a data engineering field because the Power BI is the foundation of the Data Engineering. The career switchers also do the Power BI Training program for sustainable career growth.
+                    </p>
+
+                    <div className="bg-white shadow rounded-xl p-6 mb-6">
+                        <h2 className="text-xl font-semibold mb-4">Key Benefits</h2>
+
+                        <ul className="list-disc pl-6 space-y-2">
+                            <li>Our training program is totally focused on practical approach notical so those who complete this course can easily fetch the insights from data provided by the company.</li>
+                            <li>Due to our practical proud the candidate will develop his confidence while working in the office environment.</li>
+                            
+                        </ul> */}
+                        <p className="text-gray-600 mb-6">
                         Practical Power BI training focused on real business reporting and decision-making.
                         <br />
                         <b>Who is this for : </b>
@@ -220,49 +236,49 @@ export default function PowerBi() {
                 {accordionItem(
                     "1",
                     "What is Power BI?",
-                    "Power BI is a business intelligence and data visualization platform used by organizations to analyze data and create interactive reports for decision-making. This course exists to help learners understand how raw business data is converted into meaningful insights. Power BI is widely used across IT, finance, sales, operations, and management teams. Companies rely on Power BI professionals to track performance, identify trends, and support business decisions. Learning Power BI makes candidates relevant for data-driven roles across industries in India and global markets."
+                    "Power BI is a data visualisation platform which is used by organisation for analysing the data, visualise the data ,Creating the dashboards and create the interactive reports from that data , which help the businesses for decision making. This training program learn the student to convert raw business data into meaning full insights. Power BI is used in the sectors such as IT ,Finance ,sales ,operations and management team. Companies Reli on the Power BI professionals for taking decision ,identifying the trends and tracking the performance. After completing the power BI course the candidate will become relevant for data driven roles across industries in India and also in the global market."
                 )}
 
                 {accordionItem(
                     "2",
                     "Why Choose Power BI Training?",
-                    "Power BI skills are in high demand as organizations move toward data-driven decision-making. Companies prefer professionals who can analyze data and present insights clearly to business teams. This training adds strong career value by preparing learners for analytics and reporting roles used across departments. Power BI professionals help management understand performance, reduce manual reporting, and improve efficiency. For freshers and career switchers, Power BI training provides a practical entry point into the data and analytics domain with wide industry relevance."
+                    "Power BI course is highly demanding nowadays because almost every organisation are taking data driven decision. Companies hire the professionals who have skills to process the data, analyse it and find the trends and take out the meaningful insights from the data and present it in dashboards. This training program Add-ons the career value to the candidate's profile. Power BI professionals will help management to understand the performance and reduce the manual reporting efforts , also improve the efficiency of work. For freshers ,career switchers and working professionals The Power BI training provides entry point into the Data Analytic field."
                 )}
 
                 {accordionItem(
                     "3",
                     "Skills You Will Gain",
-                    "This Power BI course focuses on building high-impact analytical and reporting skill areas. Learners gain understanding of data analysis concepts, business reporting logic, and insight generation. The training builds confidence in working with structured data, identifying trends, and presenting information in a clear and professional manner. Emphasis is placed on analytical thinking, data interpretation, and business communication rather than theory. These skills are transferable across roles and industries that rely on data for decision-making."
+                    "Building high impact analytical and reporting skill areas is the focus of our Power BI course.Student will gain understanding of data analysis concepts, The business logic and how to generate the insights from data. This training program builds confidence in the candidate for working with structured data ,identifying the trends and presenting the dashboards in a professional way. Our focus is mainly on the practical learning not on the theoretical so the candidate will work confidently inside the office environment"
                 )}
 
                 {accordionItem(
                     "4",
                     "Eligibility & Who Can Join",
-                    "This course is suitable for graduates from any background who want to build a career in data and analytics. Freshers can join to enter analytics roles with practical understanding. Working professionals from IT, finance, sales, operations, or support roles can upskill to improve career growth. Career switchers looking to move into data-driven roles can also join. The program is designed to support learners at different career stages with a clear and structured learning approach."
+                    "This course is suitable for the candidate who completed their graduation in any background , Fresher can also join this program and they will enter in Data Analytics field easily with the help of our practical learning approach. The working professionals from IT , Finance, Sales ,Operation. Those who wants to improve their career growth can also join this training program. The career switchers who is looking to move into the data driven rule can also join . Housewives who has gaps in there career can also join this program and enter into data driven roles."
                 )}
 
                 {accordionItem(
                     "5",
                     "Prerequisites to Learn Power BI",
-                    "No prior analytics or coding experience is mandatory to start Power BI training. Basic computer knowledge, logical thinking, and interest in data analysis are sufficient. The course follows a beginner-friendly approach and gradually builds analytical confidence. Even candidates from non-technical backgrounds can learn Power BI comfortably with guided practice. The focus is on understanding business data and insights rather than complex technical concepts."
+                    "This program doesn't require any prior analytical or coding experience .it require only basic computer knowledge. Candidates must have logical thinking and interest in data analytical field and they came with a positive learning attitude is sufficient to go with this training program. This program follow the beginner friendly approach that's why it is suitable for different types of candidates. Even candidates with non technical background will also learn Power BI comfortably with our guided practice. The focus is on practical learning rather than complex technical concepts."
                 )}
 
                 {accordionItem(
                     "6",
                     "Delivery Modes",
-                    "Power BI training is available through flexible learning formats. Classroom training is suitable for learners who prefer face-to-face interaction and structured learning. Online instructor-led training works well for working professionals and remote learners. Weekend and fast-track batches are available for candidates who need flexible or accelerated schedules. All delivery modes maintain consistent learning outcomes and practical orientation."
+                    "Aapvex Technologies gives flexibility in learning mode. It is required because different candidates have different schedules and different situations .According to their comfortablity and availability ,we provide offline classroom trainings , Remote learners batch ,weekend batch and Fastrack batch .The Fastrack batch is required for those working professionals who have limited time span to complete those course. The delivery modes are different but our learning approach is same. All modes of learning have focused on practical learning approach rather than complex theoretical concepts."
                 )}
 
                 {accordionItem(
                     "7",
-                    "Career Opportunities After Power BI",
-                    "Power BI Developer, Data Analyst, Business Intelligence Analyst, Reporting Analyst, MIS Executive , Data Visualization Specialist ,Business Analyst"
+                    "Career opportunities after Power BI course",
+                    "After Completing the Power BI course student will apply for below roles : Power BI Developer,Data Analyst,Business Intelligence Analyst,Reporting Analyst,MIS Executive,Data Visualisation Specialist and Business Analyst"
                 )}
 
                 {accordionItem(
                     "8",
                     "Why Choose Our Institute for Power BI?",
-                    "Our Power BI training focuses on practical exposure aligned with real industry reporting requirements. The course structure is designed based on how organizations actually use data for decision-making. Learners receive guidance on role expectations, interview preparation, and analytics career readiness. We focus on realistic skill development rather than exaggerated claims. The goal is to prepare confident professionals who can apply Power BI skills in real business environments."
+                    "Our training program focuses on practical exposure alignment with actual industry reporting requirements. In this program the learner will know how the organisation actually used data for decision making.Our team will support for interview preparation ,resume building, career guidance and also get guidance on role expectations. We focus on realistic skill development rather than theoretical part. Our goal is to prepare the candidate in such a way that they will apply the Power BI concept and skills in real business environment."
                 )}
 
             </Accordion.Root>
