@@ -3,6 +3,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import DataTable, { TableColumn } from "react-data-table-component";
+import AdminSidebar from "@/components/AdminSidebar";
 
 type Lead = {
   picked_by: ReactNode;
@@ -153,10 +154,18 @@ export default function LeadsPage() {
 
   if (!auth) return null;
 
-  return (
-    <div className="min-h-screen p-4 md:p-40  bg-gray-100">
+return (
+  <div className="flex min-h-screen bg-gray-100">
+
+    {/* Sidebar */}
+    <AdminSidebar />
+
+    {/* Main Content */}
+    <div className="flex-1 p-4 md:py-40 overflow-x-hidden">
+
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
         <h1 className="text-3xl font-bold">All Leads</h1>
+
         <div className="flex gap-2">
           <button
             onClick={() => router.push("/admin/leads/add")}
@@ -167,9 +176,9 @@ export default function LeadsPage() {
 
           <button
             onClick={() => {
-              localStorage.removeItem("admin-auth"); // destroy session
-              localStorage.removeItem("admin-name"); // optional, remove name
-              router.push("/admin/login");           // redirect to login
+              localStorage.removeItem("admin-auth");
+              localStorage.removeItem("admin-name");
+              router.push("/admin/login");
             }}
             className="bg-red-600 text-white px-5 py-2 rounded whitespace-nowrap"
           >
@@ -178,7 +187,6 @@ export default function LeadsPage() {
         </div>
       </div>
 
-
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
@@ -186,8 +194,7 @@ export default function LeadsPage() {
         className="border px-4 py-2 rounded mb-4 w-full md:w-1/3"
       />
 
-      {/* Responsive Table Wrapper */}
-      <div className="overflow-x-auto">
+      <div className="bg-white rounded shadow-sm overflow-x-auto">
         <DataTable
           columns={columns}
           data={filteredLeads}
@@ -201,6 +208,8 @@ export default function LeadsPage() {
           customStyles={customStyles}
         />
       </div>
+
     </div>
-  );
+  </div>
+);
 }

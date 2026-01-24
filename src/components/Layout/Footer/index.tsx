@@ -9,19 +9,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-y-10 gap-x-16 sm:grid-cols-2 lg:grid-cols-12 xl:gap-x-8">
           
           {/* Social Links */}
-          <div className='col-span-4 md:col-span-12 lg:col-span-4'>
-            <div className='flex items-center gap-4'>
-              <Link href="#" className='hover:text-primary text-white text-3xl'>
-                <Icon icon="tabler:brand-facebook" />
-              </Link>
-              <Link href="#" className='hover:text-primary text-white text-3xl'>
-                <Icon icon="tabler:brand-twitter" />
-              </Link>
-              <Link href="#" className='hover:text-primary text-white text-3xl'>
-                <Icon icon="tabler:brand-instagram" />
-              </Link>
+          <div className='col-span-4 md:col-span-12 lg:col-span-4 d-none'>
+            <div className='flex items-center gap-4 d-none'>
+              
             </div>
           </div>
+          
 
           {/* Links */}
           <div className="col-span-2">
@@ -61,16 +54,28 @@ const Footer = () => {
           <div className='col-span-4 md:col-span-4 lg:col-span-4'>
             <div className="flex items-center gap-2">
               <Icon icon="tabler:brand-google-maps" className="text-primary text-3xl inline-block me-2" />
-              <h5 className="text-lg text-gray-400">925 Filbert Street Pennsylvania 18072</h5>
+              <h5 className="text-lg text-gray-400">Office No 101,Rajgad, Ratnadeep lane,Wakad.</h5>
             </div>
             <div className="flex gap-2 mt-10">
               <Icon icon="tabler:phone" className="text-primary text-3xl inline-block me-2" />
-              <h5 className="text-lg text-gray-400">+45 3411-4411</h5>
+              <h5 className="text-lg text-gray-400">+91 7448037996</h5>
             </div>
             <div className="flex gap-2 mt-10">
               <Icon icon="tabler:folder" className="text-primary text-3xl inline-block me-2" />
-              <h5 className="text-lg text-gray-400">info@gmail.com</h5>
+              <h5 className="text-lg text-gray-400">support@aapvex.com</h5>
             </div>
+            <div className='flex gap-2 mt-10'>
+              <Link href="#" className='hover:text-primary text-white text-3xl'>
+                <Icon icon="tabler:brand-facebook" />
+              </Link>
+              <Link href="#" className='hover:text-primary text-white text-3xl'>
+                <Icon icon="tabler:brand-twitter" />
+              </Link>
+              <Link href="#" className='hover:text-primary text-white text-3xl'>
+                <Icon icon="tabler:brand-instagram" />
+              </Link>
+            </div>
+
           </div>
 
         </div>
@@ -81,15 +86,14 @@ const Footer = () => {
             @2025 . All Rights Reserved by 
             <Link href="#" target="_blank" className="hover:text-primary"> aapvex</Link>
           </h4>
+          
           <div className="flex gap-5 mt-5 lg:mt-0 justify-center lg:justify-start">
             <Link href="/privacy-policy" className='text-gray-400 text-sm font-normal hover:text-primary'>Privacy policy</Link>
             <Link href="/terms" className='text-gray-400 text-sm font-normal hover:text-primary'>Terms & conditions</Link>
           </div>
-          <h4 className='text-gray-400 text-sm text-center lg:text-start font-normal'>
-            Distributed by 
-            <Link href="https://themewagon.com/" target="_blank" className="hover:text-primary"> ThemeWagon</Link>
-          </h4>
+         
         </div>
+        
       </div>
     </footer>
   )

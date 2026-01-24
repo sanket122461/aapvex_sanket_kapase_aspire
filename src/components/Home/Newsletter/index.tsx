@@ -6,31 +6,31 @@ import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const reviews = [
   {
-    name: "Sanket Kapase",
+    name: "Aarati Bhandari",
     date: "15 January 2026",
     text:
-      "i am sure ",
+      "Big DATA",
     avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+      "images/students/Aarati bhandari - Big data.png",
   },
   {
-    name: "Sanket kapase",
+    name: "ABhishek Sangitrao",
     date: "14 January 2026",
     text:
-      "sanket kapse",
+      "",
     avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+      "images/students/Abhishekh sangitrao - abap.png",
   },
   {
-    name: "Sanket kapse",
+    name: "amit agarwal",
     date: "10 January 2026",
     text:
-      "SAnket Kapse",
+      "",
     avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+      "images/students/amit agrawal 1.png",
   },
   {
-    name: "sanket kapse",
+    name: "amit khandare",
     date: "9 January 2026",
     text:
       "sanket kapse",
@@ -38,7 +38,7 @@ const reviews = [
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
   },
   {
-    name: "Sanket Kapase",
+    name: "amruta kamble",
     date: "15 January 2026",
     text:
       "i am sure ",
@@ -46,26 +46,26 @@ const reviews = [
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
   },
   {
-    name: "Sanket kapase",
+    name: "amruta mahajan",
     date: "14 January 2026",
     text:
-      "sanket kapse",
+      "",
     avatar:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
   },
   {
-    name: "Sanket kapse",
+    name: "amruta pawar",
     date: "10 January 2026",
     text:
-      "SAnket Kapse",
+      "",
     avatar:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
   },
   {
-    name: "sanket kapse",
+    name: "apurva bhandari",
     date: "9 January 2026",
     text:
-      "sanket kapse",
+      "i am sure ",
     avatar:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
   },

@@ -67,7 +67,7 @@ export default function SAPHRSuccessFactorsCourse() {
                 {/* LEFT SIDE – COURSE CONTENT (8 columns) */}
                 <div className="lg:col-span-8">
                     <h1 className="text-4xl font-bold text-primary mb-3">
-                        Become Job-Ready in SAP HR SuccessFactors for Global HR Careers
+                        SAP Success Factors Training
                     </h1>
 
                     <p className="text-gray-600 mb-6">
@@ -283,7 +283,7 @@ export default function SAPHRSuccessFactorsCourse() {
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            19 Nov 2024*
+                            2 Feb 2026*
                         </div>
 
                         <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
@@ -299,7 +299,7 @@ export default function SAPHRSuccessFactorsCourse() {
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            23 Nov 2024*
+                            7 Feb 2026*
                         </div>
 
                         <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>
@@ -308,13 +308,13 @@ export default function SAPHRSuccessFactorsCourse() {
                     </div>
                     {/* Weekend Card */}
                     <div className="bg-white shadow-xl rounded-xl p-8 w-full lg:w-[420px]">
-                        <p className="text-red-500 font-semibold mb-4">Weekend</p>
+                        <p className="text-red-500 font-semibold mb-4">Weekday</p>
 
                         <div className="flex items-center justify-center gap-2 text-xl font-bold text-[#0b1444] mb-6">
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            26 Nov 2024*
+                            23 Feb 2026
                         </div>
 
                         <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-md w-full hover:bg-blue-600 hover:text-white transition" onClick={() => openCTAForm("Enquire Now")}>

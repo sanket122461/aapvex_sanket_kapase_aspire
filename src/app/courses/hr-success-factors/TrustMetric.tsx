@@ -34,8 +34,8 @@ export default function TrustMetrics() {
             🔒
           </div>
           <div>
-            <p className="font-bold text-lg text-[#0b1444]">Since 2021</p>
-            <p className="text-sm text-gray-500">Operating in finance education</p>
+            <p className="font-bold text-lg text-[#0b1444]">Since 2024</p>
+            <p className="text-sm text-gray-500">Operating in IT and Non IT Courses</p>
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export default function TrustMetrics() {
             👥
           </div>
           <div>
-            <p className="font-bold text-lg text-[#0b1444]">50,000+</p>
+            <p className="font-bold text-lg text-[#0b1444]">6700+</p>
             <p className="text-sm text-gray-500">Students trained across programs</p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function TrustMetrics() {
             ⭐
           </div>
           <div>
-            <p className="font-bold text-lg text-[#0b1444]">4.9★</p>
+            <p className="font-bold text-lg text-[#0b1444]">4.8★</p>
             <p className="text-sm text-gray-500">Rated on Google</p>
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function TrustMetrics() {
 
       {/* Footer Line */}
       <p className="text-sm text-gray-500 text-center mt-6">
-        Mentorcareers is a skills training partner for select colleges and institutions, focused on job-ready finance capabilities.
+        AAPVEX Technologies is a skills training partner for select colleges and institutions, focused on job-ready finance capabilities.
       </p>
 
     </section>
