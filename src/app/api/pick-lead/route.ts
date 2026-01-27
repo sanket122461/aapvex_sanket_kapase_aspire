@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
   try {
     const { id, user } = await req.json();
 
-    // ❌ Do NOT allow re-pick
+    //  Do NOT allow re-pick
     const [rows]: any = await db.execute(
       "SELECT is_viewed FROM enquiries WHERE id = ?",
       [id]
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ locked: true });
     }
 
-    // ✅ Pick only once
+    //  Pick only once
     await db.execute(
       `UPDATE enquiries 
        SET is_viewed = 1, picked_by = ?, picked_at = NOW()

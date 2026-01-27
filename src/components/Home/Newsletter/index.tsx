@@ -2,74 +2,120 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaStar } from "react-icons/fa";
 
 const reviews = [
   {
     name: "Aarati Bhandari",
-    date: "15 January 2026",
-    text:
-      "Big DATA",
-    avatar:
-      "images/students/Aarati bhandari - Big data.png",
+    review: "Great learning experience. Trainers explain concepts clearly and practically.",
+    avatar: "/images/students/Aarati bhandari - Big data.png",
   },
   {
-    name: "ABhishek Sangitrao",
-    date: "14 January 2026",
-    text:
-      "",
-    avatar:
-      "images/students/Abhishekh sangitrao - abap.png",
+    name: "Abhishek Sangitrao",
+    review: "Best institute for SAP and Data courses. Highly recommended.",
+    avatar: "/images/students/Abhishekh sangitrao - abap.png",
   },
   {
-    name: "amit agarwal",
-    date: "10 January 2026",
-    text:
-      "",
-    avatar:
-      "images/students/amit agrawal 1.png",
+    name: "Amit Agarwal",
+    review: "Support team is very helpful and placement assistance is excellent.",
+    avatar: "/images/students/amit agrawal 1.png",
   },
   {
-    name: "amit khandare",
-    date: "9 January 2026",
-    text:
-      "sanket kapse",
-    avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+    name: "Amruta Kamble",
+    review: "I improved my technical skills and confidence after this course.",
+    avatar: "/images/students/amruta kamble  - 1.jpg",
   },
   {
-    name: "amruta kamble",
-    date: "15 January 2026",
-    text:
-      "i am sure ",
-    avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+    name: "Amruta Mahajan",
+    review: "The practical approach to teaching helped me grasp complex topics easily.",
+    avatar: "/images/students/amruta mahajan - abap -.png",
   },
   {
-    name: "amruta mahajan",
-    date: "14 January 2026",
-    text:
-      "",
-    avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+    name: "Apurva Bhandari",
+    review: "The course content is up-to-date and relevant to industry needs.",
+    avatar: "/images/students/apurva bhandari - sap mm.png",
   },
   {
-    name: "amruta pawar",
-    date: "10 January 2026",
-    text:
-      "",
-    avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+    name: "Ashutosh Jadhav",
+    review: "Excellent faculty and hands-on training. I landed a job quickly after course completion.",
+    avatar: "/images/students/ashutosh jadhav - testing.png",
   },
   {
-    name: "apurva bhandari",
-    date: "9 January 2026",
-    text:
-      "i am sure ",
-    avatar:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200",
+    name: "Bhagyashree Tahrgade",
+    review: "The learning environment is very supportive and motivating.",
+    avatar: "/images/students/bhagyashri tahrgade - Hadoop.png",
   },
-  
+  {
+    name: "Bhauesh Vani",
+    review: "The best place to learn SAP with real-world projects and experienced trainers.",
+    avatar: "/images/students/Bhauesh vani- fi.png",
+  },
+  {
+    name: "Chinmay Acharya",
+    review: "The course exceeded my expectations. I gained valuable skills that helped me advance my career.",
+    avatar: "/images/students/Chinmay Acharya - ABAP.png",
+  },
+  {
+    name: "Chirag Solanki",
+    review: "Highly recommend this institute for anyone looking to build a career in SAP or Data Science.",
+    avatar: "/images/students/Chirag solanki-ABAP.png",
+  },
+  {
+    name: "Dipak Ahire",
+    review: "The trainers are knowledgeable and always ready to help. Great experience overall.",
+    avatar: "/images/students/Dipak Ahire - ABAP.png",
+  },
+  {
+    name: "Gauri Bandewar",
+    review: "The practical sessions and real-life case studies made learning enjoyable and effective.",
+    avatar: "images/students/Gaari Bandewar - ABAP.png",
+  },
+  {
+    name: "Geetanjali Pukale",
+    review: "I am grateful for the skills and confidence I gained here. It truly transformed my career.",
+    avatar: "/images/students/Geetanjali pukale - ABAP.png",
+  },
+  {
+    name: "Kiran Ahire",
+    review: "The institute provides excellent placement support and career guidance.",
+    avatar: "/images/students/Kiran ahire-pp.png",
+  },
+   {
+    name: "Mayur Band",
+    review: "The curriculum is well-structured and the trainers are very experienced.",
+    avatar: "/images/students/mayur band - abap.png",
+  },
+  {
+    name: "Namrata Shindalkar",
+    review: "The best investment I made for my career. The skills I learned here are in high demand.",
+    avatar: "/images/students/Namrata shindalkar - mm.png",
+  },
+  {
+    name: "Pradhnya deogade",
+    review: "The hands-on training and real-world projects helped me build a strong foundation.",
+    avatar: "/images/students/Pradhnya Deogade- ABAP.png",
+  },
+  {
+    name: "Rushikesh  Alapure",
+    review: "The trainers are very supportive and the learning environment is excellent.",
+    avatar: "/images/students/Rushikesh Alapure - sap basic.png",
+  },
+  {
+    name: "Sumit Shukla",
+    review: "The institute exceeded my expectations. I gained practical skills that helped me secure a great job.",
+    avatar: "images/students/sumit shukla- pp.png",
+  },
+  {
+    name: "Tejas Patil",
+    review: "The comprehensive course content and expert trainers made all the difference in my learning journey.",
+    avatar: "/images/students/Tejas patil - ABAP -Praxes info solutions - sap b1 -done.png",
+  },
+  {
+    name: "Yogesh Mahajan",
+    review: "The best place to kickstart your career in SAP. The training and support are top-notch.",
+    avatar: "/images/students/Yogesh mahajan - ABAP.png",
+  },
+
 ];
 
 export default function SuccessStories() {
@@ -85,10 +131,9 @@ export default function SuccessStories() {
 
   return (
     <section className="py-20 px-4">
-      {/* Heading */}
       <div className="text-center mb-12">
         <h2 className="text-4xl font-bold">
-          Our Success Lies In Our Learner&apos;s,{" "}
+          Our Success Lies In Our Learner&apos;s{" "}
           <span className="text-orange-500">Success</span> Stories
         </h2>
         <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
@@ -97,7 +142,6 @@ export default function SuccessStories() {
         </p>
       </div>
 
-      {/* Slider */}
       <div className="relative max-w-7xl mx-auto">
         {/* Left Arrow */}
         <button
@@ -118,35 +162,23 @@ export default function SuccessStories() {
               key={i}
               className="min-w-[300px] bg-white rounded-xl p-5 shadow-md"
             >
-              {/* Header */}
+              {/* Left Corner Image */}
+              {/* Left Corner Image + Name */}
               <div className="flex items-center gap-3 mb-3">
-                {item.avatar.startsWith("http") ? (
+                <div className="w-11 h-11 relative flex-shrink-0">
                   <Image
                     src={item.avatar}
                     alt={item.name}
-                    width={40}
-                    height={40}
-                    className="rounded-full"
+                    fill
+                    className="rounded-full object-cover"
                   />
-                ) : (
-                  <div className="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold">
-                    {item.avatar}
-                  </div>
-                )}
-
-                <div>
-                  <h4 className="font-semibold text-sm">{item.name}</h4>
-                  <p className="text-xs text-gray-500">{item.date}</p>
                 </div>
 
-                <Image
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/512px-Google_%22G%22_Logo.svg.png"
-                  alt="Google"
-                  width={18}
-                  height={18}
-                  className="ml-auto"
-                />
+                <h4 className="font-semibold text-sm leading-tight">
+                  {item.name}
+                </h4>
               </div>
+
 
               {/* Stars */}
               <div className="flex text-yellow-400 mb-3">
@@ -155,9 +187,9 @@ export default function SuccessStories() {
                 ))}
               </div>
 
-              {/* Text */}
-              <p className="text-sm text-gray-700 line-clamp-4">
-                {item.text}
+              {/* Review Text */}
+              <p className="text-sm text-gray-700 leading-relaxed">
+                {item.review}
               </p>
             </div>
           ))}

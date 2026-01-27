@@ -4,9 +4,9 @@ import { db } from "@/lib/db";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, mobile, course } = body;
+    const { name, email, mobile, profile } = body;
 
-    if (!name || !email || !mobile || !course) {
+    if (!name || !email || !mobile || !profile) {
       return NextResponse.json(
         { error: "All fields are required" },
         { status: 400 }
@@ -14,8 +14,8 @@ export async function POST(req: NextRequest) {
     }
 
     await db.execute(
-      "INSERT INTO enquiries (name, email, mobile, course) VALUES (?, ?, ?, ?)",
-      [name, email, mobile, course]
+      "INSERT INTO enquiries (name, email, mobile, profile) VALUES (?, ?, ?, ?)",
+      [name, email, mobile, profile]
     );
 
     return NextResponse.json({

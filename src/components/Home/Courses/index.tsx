@@ -50,7 +50,7 @@ const Courses = () => {
         </div>
 
         <div className="flex justify-between items-center border-t pt-4">
-          <span className="font-medium">₹{course.price}</span>
+          <span className="font-medium hidden">₹{course.price}</span>
           <span className="text-primary font-semibold">View Details →</span>
         </div>
       </div>
