@@ -108,11 +108,11 @@ const Header: React.FC = () => {
 
             {/* Phone in Mobile Menu */}
             <a
-              href="tel:+919876543210"
+              href="tel:+919028825729"
               className="mt-6 flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg"
             >
               <Icon icon="mdi:phone" />
-              Call: +91 98765 43210
+              Call: +919028825729
             </a>
           </nav>
         </div>
