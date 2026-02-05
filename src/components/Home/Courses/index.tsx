@@ -12,7 +12,7 @@ const Courses = () => {
 
   const sliderSettings = {
     dots: false,
-    infinite: false, // 🚫 NO BACKWARD / LOOP
+    infinite: false, //   NO BACKWARD / LOOP
     slidesToShow: 3,
     slidesToScroll: 1,
     arrows: false,
