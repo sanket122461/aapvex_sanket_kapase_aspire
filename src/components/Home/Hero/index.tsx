@@ -68,7 +68,7 @@ const Hero = () => {
                 <div className='grid grid-cols-1 lg:grid-cols-12 space-x-1 items-center'>
                     <div className='col-span-6 flex flex-col gap-8 '>
 
-                        <h1 className='text-midnight_text text-4xl sm:text-5xl font-semibold pt-5 lg:pt-0'>Build Job-Ready Skills That Companies Actually Need</h1>
+                        <h1 className='text-midnight_text text-4xl sm:text-5xl font-semibold pt-5 lg:pt-0'>Job-Ready Skills That Companies Actually Need</h1>
                         <h3 className='text-black/70 text-lg pt-5 lg:pt-0'>Industry-focused professional training designed for real careers, not just certificates.</h3>
                         <p className='text-black/70 text-base pt-4 max-w-xl'>
                             At AAPVEX Technologies, we help freshers, working professionals, and career switchers
